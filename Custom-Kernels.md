@@ -2,15 +2,49 @@ You need to choose between `android-mainline` or `GKI` below.
 
 ## android-mainline
 
-These steps only work for android-mainline kernels which android build files included. You may also want to build your own kernels manually and copy the output.
-After building your kernel, do:
+You may want to build your own kernels manually and copy the output.<br>
+We are going to use [aospm/linux](https://github.com/aospm/linux) as example.
+
 ```
-make <make flags> INSTALL_MOD_PATH=modules modules_install
+git clone https://github.com/aospm/linux.git -b aosp/sdm845-mainline sdm845-mainline
+cd sdm845-mainline
 ```
-Then see [this gist](https://gist.github.com/calebccff/9444e896d8befeb0f9a772d28480d38d) for an example script to copy kernel build output.
+
+Next the kernel needs to be cross-compiled. It is helpful to create an alias like:
+```
+mm () {
+  make CC="clang" CROSS_COMPILE=aarch64-linux-gnu- O=out/ ARCH=arm64 -j"$(($(nproc --all)-2))" $@
+}
+```
+> Future usages of `mm` assume above command.
+
+Next you need to generate a defconfig out of `aosp` and `sdm845` config fragments:
+```
+mm defconfig sdm845.config aosp.config
+```
+
+Adjust the defconfig to your liking and build the kernel:
+```
+mm
+```
+
+After building your kernel, generate modules:
+```
+rm -rf .output/modules
+mm INSTALL_MOD_PATH=modules modules_install
+```
+
+Your build output is now ready to get copied.
+See [this gist](https://gist.github.com/calebccff/9444e896d8befeb0f9a772d28480d38d) for an example script to copy kernel build output.
+
+Here is a handy oneliner, which does all of the above steps (assuming you also set up above script as `copymainlinekernel`):
+```
+mm defconfig sdm845.config aosp.config && mm && rm -rf .output/modules && mm INSTALL_MOD_PATH=modules modules_install && copymainlinekernel generic sdm845
+```
 
 ## GKI
 
+These steps only work for android-mainline kernels with android build files included.<br>
 Run following commands to clone the kernel source and prebuilt Android toolchains and build scripts:
 
 ```
