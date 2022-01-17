@@ -1,6 +1,6 @@
 You need to choose between `android-mainline` or `GKI` below.
 
-## android-mainline
+## Linux mainline
 
 You may want to build your own kernels manually and copy the output.<br>
 We are going to use [aospm/linux](https://github.com/aospm/linux) as example.
