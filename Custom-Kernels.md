@@ -34,10 +34,10 @@ rm -rf .output/modules
 mm INSTALL_MOD_PATH=modules modules_install
 ```
 
-Your build output is now ready to get copied.
+Your build output is now ready to get copied.<br>
 See [this gist](https://gist.github.com/calebccff/9444e896d8befeb0f9a772d28480d38d) for an example script to copy kernel build output.
 
-Here is a handy oneliner, which does all of the above steps (assuming you also set up above script as `copymainlinekernel`):
+Here is a handy oneliner, which does all of the above steps (assuming you also set up above gist script as `copymainlinekernel`):
 ```
 mm defconfig sdm845.config aosp.config && mm && rm -rf .output/modules && mm INSTALL_MOD_PATH=modules modules_install && copymainlinekernel generic sdm845
 ```
