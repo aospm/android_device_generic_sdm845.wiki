@@ -32,7 +32,7 @@ mm
 
 After building your kernel, generate modules:
 ```
-rm -rf .output/modules
+rm -rf $KERNEL_OUTDIR/modules
 mm INSTALL_MOD_PATH=modules modules_install
 ```
 
