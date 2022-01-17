@@ -42,7 +42,7 @@ Here is a handy oneliner, which does all of the above steps (assuming you also s
 mm defconfig sdm845.config aosp.config && mm && rm -rf .output/modules && mm INSTALL_MOD_PATH=modules modules_install && copymainlinekernel generic sdm845
 ```
 
-## GKI
+## GKI (android-mainline)
 
 These steps only work for android-mainline kernels with android build files included.<br>
 Run following commands to clone the kernel source and prebuilt Android toolchains and build scripts:
