@@ -7,7 +7,7 @@ This device repo aims to support booting AOSP on SDM845 devices supported by the
 
 # How to build and flash AOSP images?
 
-### Download source and build AOSP images
+## Download source and build AOSP images
 
 ```bash
 mkdir aosp-repo
@@ -41,7 +41,7 @@ make -j$nproc
 
 ***
 
-### Flash and boot AOSP images
+## Flash and boot AOSP images
 
 ```
 fastboot flash system system.img
@@ -53,7 +53,9 @@ fastboot reboot
 
 # How to run custom kernels?
 
-### android-mainline
+You need to choose between `android-mainline` or `GKI` below.
+
+## android-mainline
 
 These steps only work for android-mainline kernels which android build files included. You may also want to build your own kernels manually and copy the output.
 After building your kernel, do:
@@ -62,7 +64,7 @@ make <make flags> INSTALL_MOD_PATH=modules modules_install
 ```
 Then see [this gist](https://gist.github.com/calebccff/9444e896d8befeb0f9a772d28480d38d) for an example script to copy kernel build output.
 
-### GKI
+## GKI
 
 Run following commands to clone the kernel source and prebuilt Android toolchains and build scripts:
 
@@ -91,9 +93,9 @@ Now reflash the images as above and boot with your custom kernel.
 > NOTE:
 >
 > By default the above instructions will sync/download
-> beryllium-android-mainline branch to kernel-repo/beryllium directory.<br>
-> If you want to reproduce android12-5.4 or GKI build then checkout
-> common-android12-5.4 repo manifest and beryllium-android-5.4 branch instead.
+> `beryllium-android-mainline` branch to `kernel-repo/beryllium` directory.<br>
+> If you want to reproduce `android12-5.4` or GKI build then checkout
+> `common-android12-5.4` repo manifest and `beryllium-android-5.4` branch instead.
 
 # ToDo
 
