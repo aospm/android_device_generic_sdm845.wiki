@@ -36,8 +36,8 @@ make -j$nproc
 > Make sure you clone the aosp branch.
 >
 > Copy the contents to `out/target/product/sdm845/vendor/firmware`
-> (adjust sdm845 to your lunch target) and run `make -j$nproc` to
-> create vendor.img again.
+> (adjust sdm845 to your lunch target), delete `vendor.img` and run `make -j$nproc` to
+> recreate `vendor.img`.
 
 ***
 
