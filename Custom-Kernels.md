@@ -13,10 +13,12 @@ cd sdm845-mainline
 Next the kernel needs to be cross-compiled. It is helpful to create an alias like:
 ```
 mm () {
-  make CC="clang" CROSS_COMPILE=aarch64-linux-gnu- O=out/ ARCH=arm64 -j"$(($(nproc --all)-2))" $@
+  make CC="$CC" CROSS_COMPILE=aarch64-linux-gnu- O=$KERNEL_OUTDIR/ ARCH=arm64 -j"$(($(nproc --all)-2))" $@
 }
 ```
 > Future usages of `mm` assume above command.
+>
+> Also make sure to export `CC` and `KERNEL_OUTDIR`.
 
 Next you need to generate a defconfig out of `aosp` and `sdm845` config fragments:
 ```
