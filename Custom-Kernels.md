@@ -45,7 +45,7 @@ See [this gist](https://gist.github.com/calebccff/9444e896d8befeb0f9a772d28480d3
 
 Here is a handy oneliner, which does all of the above steps (assuming you also set up above gist script as `copymainlinekernel`):
 ```
-mm defconfig aosp.config sdm845.config && mm && rm -rf .output/modules && mm INSTALL_MOD_PATH=modules modules_install && copymainlinekernel generic sdm845
+mm defconfig aosp.config sdm845.config && mm && rm -rf $KERNEL_OUTDIR/modules && mm INSTALL_MOD_PATH=modules modules_install && copymainlinekernel generic sdm845
 ```
 
 ## GKI (android-mainline)
