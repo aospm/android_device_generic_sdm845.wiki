@@ -22,8 +22,12 @@ mm () {
 
 Next you need to generate a defconfig out of `aosp` and `sdm845` config fragments:
 ```
-mm defconfig sdm845.config aosp.config
+mm defconfig aosp.config sdm845.config 
 ```
+> Order matters here!
+> `defconfig` creates the initial base, `aosp.config` applies all required options for android and `sdm845.config` sets all required options for sdm845.
+>
+> Each config overrides options set by the previous one.
 
 Adjust the defconfig to your liking and build the kernel:
 ```
