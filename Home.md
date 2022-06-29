@@ -5,6 +5,10 @@ This device repo aims to support booting AOSP on SDM845 devices supported by the
 * OnePlus 6 (enchilada)
 * [Xiaomi PocoPhone F1 (beryllium)](https://github.com/aospm/android_device_generic_sdm845/wiki/Xiaomi-PocoPhone-F1)
 
+## Come chat
+
+Join us over on [#aosp-developers on OFTC](irc://irc.oftc.net:6697/#aosp-developers)
+
 # How to build and flash AOSP images?
 
 ## Download source and build AOSP images
