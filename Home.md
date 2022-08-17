@@ -3,6 +3,7 @@ This device repo aims to support booting AOSP on SDM845 devices supported by the
 # Supported devices
 
 * OnePlus 6 (enchilada)
+* [SHIFT SHIFT6mq (axolotl)](https://github.com/aospm/android_device_generic_sdm845/wiki/SHIFT-SHIFT6mq-(axolotl))
 * [Xiaomi PocoPhone F1 (beryllium)](https://github.com/aospm/android_device_generic_sdm845/wiki/Xiaomi-PocoPhone-F1)
 
 ## Come chat
