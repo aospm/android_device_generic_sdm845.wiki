@@ -1,3 +1,7 @@
+# Unlock bootloader
+
+Instructions to unlock the bootloader are available at the [postmarketOS wiki](https://wiki.postmarketos.org/wiki/SHIFT_SHIFT6mq_(shift-axolotl)#Unlock_bootloader).
+
 # Flash and boot AOSP images
 
 ```
