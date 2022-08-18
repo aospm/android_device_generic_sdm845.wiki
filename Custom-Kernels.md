@@ -22,10 +22,10 @@ mm () {
 
 Next you need to generate a defconfig out of `aosp` and `sdm845` config fragments:
 ```
-mm defconfig aosp.config sdm845.config 
+mm defconfig sdm845.config aosp.config
 ```
 > Order matters here!
-> `defconfig` creates the initial base, `aosp.config` applies all required options for android and `sdm845.config` sets all required options for sdm845.
+> `defconfig` creates the initial base, `sdm845.config` sets all required options for sdm845 and `aosp.config` applies all required options for android.
 >
 > Each config overrides options set by the previous one.
 
