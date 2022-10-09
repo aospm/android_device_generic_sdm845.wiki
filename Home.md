@@ -19,11 +19,11 @@ mkdir aosp-repo
 cd aosp-repo
 repo init -u https://android.googlesource.com/platform/manifest -b master
 git clone https://github.com/aospm/android_local_manifests .repo/local_manifests -b main
-repo sync -j$nproc
+repo sync -j$(nproc)
 source build/envsetup.sh
 # See table above
 lunch <codename>-userdebug # Where <codename> is the codename of your device
-make -j$nproc
+make -j$(nproc)
 ```
 
 ***
@@ -41,7 +41,7 @@ make -j$nproc
 > Make sure you clone the aosp branch.
 >
 > Copy the contents to `out/target/product/sdm845/vendor/firmware`
-> (adjust sdm845 to your lunch target), delete `vendor.img` and run `make -j$nproc` to
+> (adjust sdm845 to your lunch target), delete `vendor.img` and run `make -j$(nproc)` to
 > recreate `vendor.img`.
 
 ***
